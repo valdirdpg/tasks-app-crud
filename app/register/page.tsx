@@ -1,6 +1,12 @@
 import Link from "next/link";
 import FormRegister from "../components/FormRegister";
 import { redirect } from "next/navigation";
+import { cookies } from "next/headers";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Cadastro",
+};
 
 export default function Cadastro() {
   const handleRegister = async (_: string, formData: FormData) => {
@@ -39,22 +45,32 @@ export default function Cadastro() {
           "content-type": "application/json",
         },
       });
-      const register = await res.json();
+      const {token, message} = await res.json();
 
-      if (!register.token) {
-        return register.message;
+      if (!token) {
+        return message;
 
       } else {
-        redirect("/tasks");
+        const cookieStore = await cookies();
+        cookieStore.set('token', token, {
+          httpOnly: true,
+          secure: true,
+          path: "/",
+          maxAge: 60 * 60 * 24,
+        })
+
+        console.log("Sucesso no Cadastro", token);
       }
 
-      console.log(register);
+      console.log(token);
 
     } catch {
       console.error("handleRegister filed");
 
       return "Erro no cadastro";
     }
+
+    redirect("/tasks");
 
   };
   return (

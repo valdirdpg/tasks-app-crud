@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 
 export default function Home() {
@@ -11,10 +10,10 @@ export default function Home() {
           <Link href="/register">Cadastro</Link>
         </li>
         <li>
-          <Link href="/login"></Link>Login
+          <Link href="/login">Login</Link>
         </li>
         <li>
-          <Link href="/tasks"></Link>Tasks
+          <Link href="/tasks">Tasks</Link>
         </li>
       </ul>
     </div>

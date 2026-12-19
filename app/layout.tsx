@@ -2,8 +2,11 @@ import type { Metadata } from "next";
 import Link from 'next/link';
 import "./globals.css";
 
+
+const PAGE_TITLE = "Tasks App";
+
 export const metadata: Metadata = {
-  title: "Tasks App",
+  title: { default: PAGE_TITLE, template: `%s | ${PAGE_TITLE}` },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
